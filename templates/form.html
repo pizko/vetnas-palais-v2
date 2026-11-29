@@ -1,0 +1,9 @@
+<p class="demo">Демонстрационная форма. Данные не отправляются и не сохраняются. Для записи позвоните в клинику.</p>
+<form class="form" novalidate data-demo-form>
+<label>Ваше имя <span aria-hidden="true">*</span><input data-field="name" id="{{FORMID}}-name" autocomplete="off" required aria-describedby="{{FORMID}}-name-error"><small id="{{FORMID}}-name-error" class="field-error"></small></label>
+<label>Телефон <span aria-hidden="true">*</span><input data-field="phone" id="{{FORMID}}-phone" type="tel" autocomplete="off" required aria-describedby="{{FORMID}}-phone-error"><small id="{{FORMID}}-phone-error" class="field-error"></small></label>
+<label>Сообщение (необязательно)<textarea data-field="message" rows="2" autocomplete="off"></textarea></label>
+<div><div class="consent"><input data-field="consent" id="{{FORMID}}-consent" type="checkbox" required aria-describedby="{{FORMID}}-consent-error"><label for="{{FORMID}}-consent">Я ознакомлен с <a href="{{BASE}}/politika-konfidencialnosti/">пользовательским соглашением</a> и даю согласие на обработку персональных данных</label></div><small class="field-error" id="{{FORMID}}-consent-error"></small></div>
+<label class="consent simulate"><input type="checkbox" data-field="fail"> Имитировать ошибку отправки</label>
+<button class="button" type="submit" disabled>Отправить тестовую заявку <span aria-hidden="true">↗</span></button><p class="form-status" data-status role="status"></p>
+</form>

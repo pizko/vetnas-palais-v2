@@ -1,0 +1,45 @@
+name: Preview · validate and deploy
+on:
+  push:
+    branches: [redesign/palais-v2]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Deploy this verified revision to GitHub Pages
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the public content snapshot
+        run: python3 scripts/content-check.py
+      - name: Build under the repository prefix
+        run: python3 build.py --base /vetnas-palais-v2 --revision "$GITHUB_SHA"
+      - run: python3 scripts/check-build.py
+      - name: Upload only the built website
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy preview to Pages
+        id: pages
+        uses: actions/deploy-pages@v4
