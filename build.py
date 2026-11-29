@@ -76,7 +76,9 @@ def main():
     def render(body,title,desc='',canonical='',route='/',gallery=False):
         nav='<nav class="nav" aria-label="Навигация по сайту">'+''.join(f'<a href="{{{{BASE}}}}{href}"'+(' aria-current="page"' if href==route else '')+f'>{label}</a>' for label,href in NAV)+'</nav>'
         box='<dialog class="dialog gallery-dialog" id="lightbox" aria-labelledby="photo-title"><div class="dialog-top"><h2 id="photo-title">Фото клиники</h2><button type="button" class="dialog-close" data-close aria-label="Закрыть фото">×</button></div><img alt=""></dialog>' if gallery else ''
-        rendered=fill(layout,TITLE=escape(title),DESCRIPTION=escape(desc),REVISION=escape(revision),CANONICAL=f'<link rel="canonical" href="{escape(canonical)}">' if canonical else '',NAV=nav,BODY=body,MODALFORM=form('modal'),LIGHTBOX=box)
+        rendered=fill(layout,TITLE=escape(title),DESCRIPTION=escape(desc),REVISION=escape(revision),CANONICAL=f'<link rel="canonical" href="{escape(canonical)}">' if canonical else '',NAV=nav,BODY=body,MODALFORM=form('modal'),LIGHTBOX=box,
+            HOMEASSETS='<link rel="stylesheet" href="{{BASE}}/assets/home.css"><script defer src="{{BASE}}/assets/home.js"></script>' if route=='/' else '',
+            HOMECLASS=' class="pastel-home"' if route=='/' else '')
         return fill(rendered,BASE=base)
     def emit(path,html):
         dest=out/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(html+'\n',encoding='utf-8')
