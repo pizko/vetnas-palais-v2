@@ -27,13 +27,24 @@ def route_path(route):
     return Path(route.lstrip('/'))/'index.html'
 
 def home_html(data):
-    photos=[('exam',448,300,'Питомец на смотровом столе'),('patient',397,410,'Пациент на руках у сотрудника клиники'),('ward',353,437,'Питомец в стационаре')]
+    def photo(record, attrs='loading="lazy"'):
+        name, w, h, alt = record
+        return f'<img src="{{{{BASE}}}}/assets/{escape(name)}" width="{w}" height="{h}" alt="{escape(alt)}" {attrs}>'
+
+    hero_title, hero_lead, hero_photo = data['hero']
+    about_photo, about_paragraphs, about_points = data['about']
+    about_copy = ''.join(f'<p>{escape(text)}</p>' for text in about_paragraphs)
+    about_copy += '<ul>' + ''.join(f'<li>{escape(text)}</li>' for text in about_points) + '</ul>'
+    icon_attrs = 'loading="lazy" aria-hidden="true"'
     return fill(read('templates/home.html'),
-      CARE=''.join(f'<article class="care-card"><small>0{i}</small><h3>{escape(name)}</h3><p>{escape(text)}</p></article>' for i,(name,text) in enumerate(data['care'],1)),
-      SERVICES=''.join(f'<a class="service" href="{{{{BASE}}}}{path.rstrip("/")}/"><span>0{i}<b aria-hidden="true">↗</b></span><h3>{escape(name)}</h3></a>' for i,(name,path) in enumerate(data['services'],1)),
+      HEROTITLE=escape(hero_title), HEROLEAD=escape(hero_lead), HEROPHOTO=photo(hero_photo, 'class="hero-image" fetchpriority="high"'),
+      ABOUTPHOTO=photo(about_photo), ABOUTCOPY=about_copy, SERVICEINTRO=escape(data['serviceintro']),
+      CARE=''.join(f'<article class="care-card"><h3>{escape(name)}</h3><p>{escape(text)}</p></article>' for name,text in data['care']),
+      SERVICES=''.join(f'<a class="service" href="{{{{BASE}}}}{escape(path.rstrip("/"))}/"><span>{photo(icon, icon_attrs)}<b aria-hidden="true">↗</b></span><h3>{escape(name)}</h3><p>{escape(text)}</p></a>' for name,path,text,icon in data['services']),
       DIRECTIONS=''.join(f'<a href="{{{{BASE}}}}{path.rstrip("/")}/">{escape(name)} ↗</a>' for name,path in data['directions']),
-      GALLERY=''.join(f'<a href="{{{{BASE}}}}/assets/{name}.webp" data-photo><img src="{{{{BASE}}}}/assets/{name}.webp" loading="lazy" width="{w}" height="{h}" alt="{alt}"><span aria-hidden="true">+</span></a>' for name,w,h,alt in photos),
-      REVIEWS=''.join(f'<article class="review"><p>{escape(text)}</p><strong>{escape(name)}</strong></article>' for text,name in data['reviews']), FORM=form('inline'))
+      GALLERY=''.join(f'<a href="{{{{BASE}}}}/assets/{escape(record[0])}" data-photo>{photo(record)}<span aria-hidden="true">+</span></a>' for record in data['gallery']),
+      REVIEWS=''.join(f'<article class="review"><p>{escape(text)}</p><strong>{escape(name)}</strong></article>' for text,name in data['reviews']),
+      MAP=escape(data['map']), BADGE=escape(data['badge']), FINAL=escape(data['final']), FORM=form('inline'))
 
 def inner_html(p):
     route,kind=p['route'],p['kind']
@@ -42,8 +53,7 @@ def inner_html(p):
     action=book if kind in ('service','contacts','catalog','services') or route=='/contacts/' else ''
     body=re.sub(r'<table\b.*?</table>',lambda m: '<div class="table-scroll" role="region" tabindex="0" aria-label="Таблица">'+m[0]+'</div>',p['html'],flags=re.S)
     if route=='/contacts/':
-        contact=read('templates/home.html').split('<section class="contact wrap"',1)[1].split('<section class="final"',1)[0]
-        contact=('<section class="contact wrap"'+contact).replace('id="contacts"', 'id="contact-details"', 1)
+        contact=read('templates/contact-details.html').replace('id="contacts"', 'id="contact-details"', 1)
         body=fill(contact,FORM=form('contacts'))+'<div class="wrap content">'+body+'</div>'
     else:
         body=f'<div class="wrap content {escape(kind)}">{body}</div>'

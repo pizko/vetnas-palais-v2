@@ -6,34 +6,37 @@
     <p class="home-kicker"><i></i> Ветклиника · Раменское</p>
     <h1 id="home-title">Ветеринар<br>на связи</h1>
     <span class="ink-dots" aria-hidden="true"></span>
-    <p class="home-script">Рядом, когда вы нужны им</p>
+    <p class="home-script">{{HEROTITLE}}</p>
+    <p class="hero-lead">{{HEROLEAD}}</p>
     <p class="hero-details">Круглосуточно · ул. Красноармейская, 13Б</p>
-    <div class="actions"><a class="button" data-book href="#feedback">Оставить заявку <span aria-hidden="true">↗</span></a><a class="button outline" href="tel:+74951444803">Позвонить</a></div>
+    <div class="actions"><a class="button" data-book href="#feedback">Оставить заявку <span aria-hidden="true">↗</span></a><a class="button outline" href="tel:+74951444803">Позвонить в клинику</a></div>
+    <iframe class="home-rating" src="{{BADGE}}" title="Рейтинг клиники на Яндекс Картах" width="150" height="50" loading="lazy"></iframe>
   </div>
   <div class="hero-scene">
-    <div class="hero-window"><img class="hero-image" src="{{BASE}}/assets/hero.webp" srcset="{{BASE}}/assets/hero-small.webp 580w, {{BASE}}/assets/hero.webp 870w" sizes="(max-width: 700px) 90vw, 52vw" width="870" height="500" fetchpriority="high" alt="Кошка на руках у ветеринарного врача"></div>
+    <div class="hero-window">{{HEROPHOTO}}</div>
     <div class="hours-stamp" aria-label="Работаем круглосуточно"><span>ВСЕГДА</span><strong>24/7</strong><span>НА СВЯЗИ</span></div>
   </div>
   <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span> О клинике</a>
 </section>
+<div class="wrap home-care" data-reveal>{{CARE}}</div>
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="wrap about-spread">
-    <figure data-reveal><div class="about-image"><img src="{{BASE}}/assets/exam.webp" width="448" height="300" loading="lazy" alt="Питомцы на смотровом столе клиники"></div><figcaption>Из архива клиники</figcaption></figure>
-    <div class="about-copy" data-reveal><p class="home-kicker">01 · О клинике</p><h2 id="about-title">На приёме<br>и после него</h2><p class="home-script">От осмотра до восстановления</p><p>Помогаем разобраться, что беспокоит питомца, объясняем, что делать дальше, и наблюдаем за восстановлением.</p><a class="button outline" href="{{BASE}}/o-kompanii/">Познакомиться с клиникой <span aria-hidden="true">↗</span></a></div>
+    <figure data-reveal><div class="about-image">{{ABOUTPHOTO}}</div></figure>
+    <div class="about-copy" data-reveal><p class="home-kicker">01 · Немного о нас</p><h2 id="about-title">Ветеринарная клиника в Раменском</h2>{{ABOUTCOPY}}<a class="button outline" href="{{BASE}}/o-kompanii/">Познакомиться с клиникой <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 <section class="services" id="services" aria-labelledby="services-title"><div class="wrap">
-  <div class="home-heading" data-reveal><p class="home-kicker">02 · Услуги и цены</p><h2 id="services-title">Помощь питомцам</h2><p class="home-script">От прививки до операции</p></div>
+  <div class="home-heading" data-reveal><p class="home-kicker">02 · Услуги и цены</p><h2 id="services-title">Основные услуги клиники</h2><p class="home-intro">{{SERVICEINTRO}}</p></div>
   <div class="service-grid" data-reveal>{{SERVICES}}</div>
-  <div class="directions" data-reveal><h3>Специализированные направления</h3><div>{{DIRECTIONS}}</div><a class="button" href="{{BASE}}/uslugi-i-tseny/">Все услуги и цены <span aria-hidden="true">↗</span></a></div>
+  <div class="directions" data-reveal><h3>Направления клиники</h3><p>Специализированная помощь по основным ветеринарным направлениям.</p><div>{{DIRECTIONS}}</div><a class="button" href="{{BASE}}/uslugi-i-tseny/">Все услуги и цены <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section class="gallery" id="gallery" aria-labelledby="gallery-title"><div class="wrap gallery-layout">
-  <div data-reveal><p class="home-kicker">03 · Фотогалерея</p><h2 id="gallery-title">Клиника<br>изнутри</h2><p class="home-script">Кадры с приёма</p></div>
+  <div data-reveal><p class="home-kicker">03 · Фотогалерея</p><h2 id="gallery-title">Клиника<br>изнутри</h2></div>
   <div class="gallery-grid" data-reveal>{{GALLERY}}</div>
 </div></section>
-<section class="reviews" aria-labelledby="reviews-title"><div class="wrap review-layout">
-  <div data-reveal><p class="home-kicker">04 · Отзывы</p><h2 id="reviews-title">Что говорят<br>о клинике</h2><a href="https://yandex.ru/maps/org/veterinar_na_svyazi/96498726743/reviews/">Отзывы на Яндекс Картах ↗</a></div>
+<section class="reviews" id="reviews" aria-labelledby="reviews-title"><div class="wrap review-layout">
+  <div data-reveal><p class="home-kicker">04 · Отзывы о нас</p><h2 id="reviews-title">Что говорят<br>о клинике</h2><a href="https://yandex.ru/maps/org/veterinar_na_svyazi/96498726743/reviews/">Отзывы на Яндекс Картах ↗</a></div>
   <div class="review-panel" data-reveal><div class="review-track" tabindex="0" aria-label="Отзывы о клинике">{{REVIEWS}}</div><div class="review-controls" hidden><button type="button" data-review="-1" aria-label="Предыдущий отзыв">←</button><span data-count aria-live="polite"></span><button type="button" data-review="1" aria-label="Следующий отзыв">→</button></div></div>
 </div></section>
-<section class="contact wrap" id="contacts"><div class="section-tag">06 <span></span> Контакты</div><h2>Как нас найти</h2><div class="contact-info"><div><span>Адрес</span><p>г. Раменское,<br>ул. Красноармейская, д. 13Б</p></div><div><span>График работы</span><p>Круглосуточно</p></div><div><span>Телефон</span><p><a href="tel:+74951444803">+7 (495) 144-48-03</a></p></div></div><a class="button outline" href="https://yandex.ru/maps/org/veterinar_na_svyazi/96498726743/?mode=routes" data-route>Построить маршрут ↗</a><div class="booking-grid" id="feedback"><div class="booking"><h3>Запишитесь на приём</h3>{{FORM}}</div><div class="map"><div><h3>Клиника на карте</h3><p>Раменское, Красноармейская, 13Б</p><button class="button outline" type="button" data-map="https://yandex.ru/map-widget/v1/?um=constructor%3A12c6f83f62633c0e3e8d6a48d06744f5b1911b877c4178e68e373911f8e94fb7&amp;source=constructor">Показать карту</button><p><a href="https://yandex.ru/maps/org/veterinar_na_svyazi/96498726743/">Открыть в Яндекс Картах ↗</a></p></div></div></div></section>
-<section class="final"><div class="wrap"><div><h2>Нужна помощь питомцу?</h2><p>Позвоните в клинику и уточните ближайшее удобное время приёма.</p></div><a class="button sun" href="tel:+74951444803">Позвонить ↗</a></div></section>
+<section class="contact wrap" id="contacts"><div class="section-tag">05 <span></span> Контакты</div><h2>Как нас найти</h2><div class="contact-info"><div><span>Адрес</span><p>г. Раменское,<br>ул. Красноармейская, д. 13Б</p></div><div><span>График работы</span><p>24/7</p></div><div><span>Телефон</span><p><a href="tel:+74951444803">+7 (495) 144-48-03</a></p></div></div><a class="button outline" href="https://yandex.ru/maps/org/veterinar_na_svyazi/96498726743/?mode=routes" data-route>Построить маршрут ↗</a><div class="booking-grid" id="feedback"><div class="booking"><h3>Запишитесь на приём</h3>{{FORM}}</div><div class="map home-map"><iframe src="{{MAP}}" title="Яндекс Карта: ветеринарная клиника на Красноармейской, 13Б" width="600" height="440" loading="lazy" allowfullscreen></iframe><a href="https://yandex.ru/maps/org/veterinar_na_svyazi/96498726743/">Открыть в Яндекс Картах ↗</a></div></div></section>
+<section class="final"><div class="wrap"><div><h2>Нужна помощь питомцу?</h2><p>{{FINAL}}</p></div><a class="button sun" href="tel:+74951444803">Позвонить ↗</a></div></section>
