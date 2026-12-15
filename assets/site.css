@@ -12,3 +12,7 @@
 @media(max-width:355px){.top{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding-block:7px}.top .brand{grid-row:1/3}.top>.phone,.top>.menu{justify-self:end;margin:0}.top>.menu{min-height:38px}.hero-grid{padding-top:32px}.hero h1{font-size:2.15rem}.lead{font-size:.91rem}}
 .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:1.5rem}.news-card{display:block;text-decoration:none;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px}.news-card:nth-child(3n+1){border-top:6px solid var(--blue)}.news-card:nth-child(3n+2){border-top:6px solid var(--sun)}.news-card:nth-child(3n){border-top:6px solid #f4b998}.news-card:hover h3{text-decoration:underline}.content .news-card h3{margin:.6em 0}.news-date{font-size:.78rem;font-weight:750}.page-lead{font-size:1.13rem}.content.catalog a{font-weight:650}
 @media(max-width:850px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){.news-grid{grid-template-columns:1fr}}
+
+.price-note{margin:14px 0 0;max-width:80ch;line-height:1.5;color:#5b6470}
+.price-note small{font-size:13px}
+.price-note a{color:inherit}
